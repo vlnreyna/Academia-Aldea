@@ -1,5 +1,5 @@
 {
-  "name": "academia-online",
+  "name": "academia-aldea",
   "private": true,
   "scripts": {
     "postinstall": "npm install --prefix backend && npm install --prefix cliente",
@@ -13,14 +13,14 @@
   "main": "index.js",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vlnreyna/Academia-Online.git"
+    "url": "git+https://github.com/vlnreyna/Academia-Aldea.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/vlnreyna/Academia-Online/issues"
+    "url": "https://github.com/vlnreyna/Academia-Aldea/issues"
   },
-  "homepage": "https://github.com/vlnreyna/Academia-Online#readme"
+  "homepage": "https://github.com/vlnreyna/Academia-Aldea#readme"
 }
