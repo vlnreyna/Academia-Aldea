@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { PRIORIDADES, PRIORIDAD_TEXTO } from '../Config'
 import { api } from '../api'
 import { usePeticion } from '../componentes/usePeticion'
 import Aviso from '../componentes/Aviso'
 import './Tickets.css'
 
-const TICKET_VACIO = { asunto: '', descripcion: '', categoria: '', prioridad: 'MEDIA' }
+const TICKET_VACIO = { asunto: '', descripcion: '', categoria: '' }
 
 function validar(form) {
   const asunto = form.asunto.trim()
@@ -41,7 +40,6 @@ export default function NuevoTicket() {
         asunto: form.asunto.trim(),
         descripcion: form.descripcion.trim(),
         categoria: form.categoria,
-        prioridad: form.prioridad,
       })
       navigate(`/tickets/${datos.ticket._id}`, { state: { creado: true } })
     } catch (fallo) {
@@ -68,29 +66,17 @@ export default function NuevoTicket() {
           <span>Asunto</span>
           <input name="asunto" maxLength={100} placeholder="Ej. No puedo acceder al curso de Python" value={form.asunto} onChange={cambiar} />
         </label>
-        <div className="formulario-fila">
-          <label className="campo">
-            <span>Categoría</span>
-            <select name="categoria" value={form.categoria} onChange={cambiar} disabled={categorias.cargando}>
-              <option value="">{categorias.cargando ? 'Cargando…' : 'Elige una categoría'}</option>
-              {opciones.map((categoria) => (
-                <option key={categoria._id} value={categoria._id}>
-                  {categoria.nombre}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="campo">
-            <span>Prioridad</span>
-            <select name="prioridad" value={form.prioridad} onChange={cambiar}>
-              {PRIORIDADES.map((prioridad) => (
-                <option key={prioridad} value={prioridad}>
-                  {PRIORIDAD_TEXTO[prioridad]}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
+        <label className="campo">
+          <span>Categoría</span>
+          <select name="categoria" value={form.categoria} onChange={cambiar} disabled={categorias.cargando}>
+            <option value="">{categorias.cargando ? 'Cargando…' : 'Elige una categoría'}</option>
+            {opciones.map((categoria) => (
+              <option key={categoria._id} value={categoria._id}>
+                {categoria.nombre}
+              </option>
+            ))}
+          </select>
+        </label>
         <label className="campo">
           <span>Descripción</span>
           <textarea name="descripcion" rows={7} maxLength={3000} value={form.descripcion} onChange={cambiar} />
